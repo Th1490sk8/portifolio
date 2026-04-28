@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Portfólio - Thiago Leonice Barbosa | Astroturismo Gratuito com Formação UFSC/IFRJ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', 'Calibri', sans-serif;
+            background-color: #e6e6e6;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .documento {
+            max-width: 1100px;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 50px 40px;
+            border-radius: 4px;
+        }
+        .cabecalho-edital {
+            text-align: right;
+            font-size: 11px;
+            color: #333;
+            border-bottom: 2px solid #1a4d8c;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        .titulo-principal {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #1a4d8c;
+            margin-bottom: 5px;
+        }
+        .subtitulo {
+            text-align: center;
+            font-size: 14px;
+            color: #444;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 15px;
+        }
+        .tabela-dados {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+        .tabela-dados td, .tabela-dados th {
+            border: 1px solid #aaa;
+            padding: 8px 12px;
+            vertical-align: top;
+        }
+        .tabela-dados th {
+            background-color: #eef4ff;
+            width: 30%;
+            text-align: left;
+        }
+        h2 {
+            font-size: 18px;
+            color: #1a4d8c;
+            border-left: 4px solid #ff8c00;
+            padding-left: 12px;
+            margin: 25px 0 15px 0;
+        }
+        .card-imagem {
+            margin: 30px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .card-imagem img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            background-color: #f5f5f5;
+            display: block;
+        }
+        .legenda {
+            background-color: #f9f9f9;
+            padding: 15px 20px;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+            line-height: 1.5;
+            color: #2c2c2c;
+        }
+        .legenda strong {
+            color: #1a4d8c;
+        }
+        .legenda-astros {
+            background-color: #f9f9f9;
+            padding: 15px 20px;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+            line-height: 1.5;
+            color: #2c2c2c;
+        }
+        .legenda-astros strong {
+            color: #1a4d8c;
+        }
+        .tabela-eventos, .tabela-certificados {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 12px;
+        }
+        .tabela-eventos th, .tabela-eventos td,
+        .tabela-certificados th, .tabela-certificados td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+        .tabela-eventos th, .tabela-certificados th {
+            background-color: #eef4ff;
+        }
+        .badge {
+            background-color: #1a4d8c;
+            color: white;
+            font-size: 10px;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        .badge-verde {
+            background-color: #2e7d32;
+            color: white;
+            font-size: 10px;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        .badge-laranja {
+            background-color: #e65100;
+            color: white;
+            font-size: 10px;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        .badge-ouro {
+            background-color: #ff8c00;
+            color: white;
+            font-size: 10px;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        .declaracao {
+            margin-top: 35px;
+            padding: 20px;
+            background-color: #fef7e0;
+            border-left: 4px solid #ff8c00;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        .assinatura {
+            margin-top: 30px;
+            text-align: right;
+            font-size: 12px;
+        }
+        .anexos {
+            background-color: #f0f4f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        .impacto-box {
+            background-color: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        .impacto-item {
+            flex: 1;
+            padding: 10px;
+            min-width: 120px;
+        }
+        .impacto-numero {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        .impacto-texto {
+            font-size: 11px;
+            color: #555;
+        }
+        .destaque-equipamento {
+            background-color: #1a4d8c;
+            color: white;
+            font-weight: bold;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        .tabela-telescopio {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 12px;
+        }
+        .tabela-telescopio td, .tabela-telescopio th {
+            border: 1px solid #aaa;
+            padding: 8px;
+            vertical-align: top;
+        }
+        .tabela-telescopio th {
+            background-color: #eef4ff;
+            text-align: left;
+        }
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 10px;
+            color: #888;
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+        }
+        .instagram-link {
+            color: #1a4d8c;
+            text-decoration: none;
+            font-weight: bold;
+            background-color: #eef4ff;
+            padding: 2px 6px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        .instagram-link:hover {
+            text-decoration: underline;
+            background-color: #ff8c00;
+            color: white;
+        }
+        .portfolio-link {
+            color: #ff8c00;
+            text-decoration: none;
+            font-weight: bold;
+            background-color: #fef7e0;
+            padding: 2px 6px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        .portfolio-link:hover {
+            text-decoration: underline;
+            background-color: #1a4d8c;
+            color: white;
+        }
+        @media print {
+            body { background: white; padding: 0; margin: 0; }
+            .documento { box-shadow: none; padding: 1.5cm; max-width: 100%; }
+            .card-imagem { break-inside: avoid; page-break-inside: avoid; }
+            .impacto-box { break-inside: avoid; }
+            .instagram-link, .portfolio-link { color: black; background: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="documento">
+    
+    <div class="cabecalho-edital">
+        ANEXO 06 – PORTFÓLIO DE ATUAÇÃO ARTÍSTICA E CULTURAL<br>
+        Edital Fluxos Fluminenses 2026 – Nº 09/2026 | SECEC/RJ
+    </div>
+
+    <div class="titulo-principal">PORTFÓLIO – THIAGO LEONICE BARBOSA</div>
+    <div class="subtitulo">
+        Astroturismo Científico no Pico das Agulhas Negras 
+        <span class="badge">UFSC Astronomia</span>
+        <span class="badge">UFSC Astrofísica</span>
+        <span class="badge">CADASTUR Guia de Turismo</span>
+        <span class="badge-verde">♿ Acessível</span>
+        <span class="badge-laranja">🌿 Baixo Impacto</span>
+        <span class="badge-ouro">🎟️ 100% Gratuito</span>
+    </div>
+
+    <table class="tabela-dados">
+        <tr><th>Nome completo</th><td>Thiago Leonice Barbosa</td>
+        <tr><th>Tipo de proponente</th><td>MEI – Microempreendedor Individual</td>
+        <tr><th>Nome da Proposta</th><td>Céu da Mantiqueira: Astroturismo</td>
+        <tr><th>CNAE principal</th><td>7912-1/00 – Guia de turismo</td>
+        <tr><th>Município de sede</th><td>Resende – RJ (Região do Médio Paraíba)</td>
+        <tr><th>Formação técnica</th><td>Guia de Turismo CADASTUR | Astronomia UFSC | Astrofísica UFSC</td>
+        <tr><th>Instagram profissional</th><td><a href="https://instagram.com/astroturismo.agulhasnegras" target="_blank" style="color: #1a4d8c; text-decoration: none;">@astroturismo.agulhasnegras</a></td>
+    </table>
+
+    <!-- BOX DE IMPACTO -->
+    <div class="impacto-box">
+        <div class="impacto-item">
+            <div class="impacto-numero">70h</div>
+            <div class="impacto-texto">Formação UFSC<br>Astronomia + Astrofísica</div>
+        </div>
+        <div class="impacto-item">
+            <div class="impacto-numero">50+</div>
+            <div class="impacto-texto">Participantes<br>atendidos</div>
+        </div>
+        <div class="impacto-item">
+            <div class="impacto-numero">2</div>
+            <div class="impacto-texto">UCs parceiras<br>PN Itatiaia + PEP Mauá</div>
+        </div>
+        <div class="impacto-item">
+            <div class="impacto-numero">100%</div>
+            <div class="impacto-texto">Eventos com<br>acessibilidade e baixo impacto</div>
+        </div>
+        <div class="impacto-item">
+            <div class="impacto-numero">8</div>
+            <div class="impacto-texto">Eventos<br>100% Gratuitos</div>
+        </div>
+    </div>
+
+    <h2>1. MEMORIAL DESCRITIVO DA TRAJETÓRIA</h2>
+    <p style="font-style: italic; color: #1a4d8c; margin-bottom: 15px;">🎯 <strong>"Unindo ciência, cultura e sustentabilidade para levar o céu do Pico das Agulhas Negras a todos, gratuitamente."</strong></p>
+    <p>Sou <strong>Thiago Leonice Barbosa</strong>, Técnico em Turismo com registro no CADASTUR (Guia Regional - RJ e Excursão Nacional - Brasil/América do Sul) e com foco <strong>em Astronomia</strong>. Completei o <strong>Curso de Astronomia e Astronáutica (20h)</strong> e o <strong>Curso de Astrofísica Geral – nível Georges Lemaître (50h)</strong>, onde estudei introdução à Astronomia, observação do céu, sistema solar, estrelas, galáxias, cosmologia e astrobiologia.</p>
+    <p style="margin-top: 12px;">Minha trajetória artístico-cultural combina <strong>guia de montanha noturno, astrofotógrafo documental e educador ambiental</strong>, com embasamento científico sólido. Atuo há mais de 2 anos na região do Pico das Agulhas Negras, abrangendo a parte alta do <strong>Parque Nacional do Itatiaia (PN Itatiaia)</strong> e o <strong>Parque Estadual da Pedra Selada – PEP em Mauá</strong> (Visconde de Mauá, Resende/RJ). <strong>Ao longo dessa trajetória, já atendi diretamente mais de 50 participantes</strong>, promovendo não apenas a observação científica, mas também a preservação do Meio Ambiente.</p>
+    <p style="margin-top: 12px;">Em 2023, participei da palestra <strong>"Ciência nas trilhas: desafios e potenciais para conservação da natureza"</strong>, promovida pelo <strong>IFRJ Campus Avançado Resende</strong>, que aprofundou minha compreensão sobre a interface entre turismo de aventura, educação ambiental e conservação de Unidades de Conservação.</p>
+    <p style="margin-top: 12px;">Também em 2023, fui contemplado com ingresso institucional pelo <strong>IFRJ para o Rio Innovation Week</strong>, um dos maiores eventos de tecnologia e inovação do Brasil (03 a 06 de outubro de 2023), onde atualizei conhecimentos sobre turismo 4.0, realidade aumentada aplicada à interpretação do céu noturno e gamificação para grupos.</p>
+
+    <h2>2. SOBRE O PROJETO: "CÉU DA MANTIQUEIRA"</h2>
+    <div style="background-color: #eef4ff; padding: 20px; border-radius: 12px; margin: 15px 0;">
+        <p style="font-weight: bold; color: #1a4d8c; margin-bottom: 10px;">📋 O PROJETO EM NÚMEROS:</p>
+        <ul style="margin-left: 25px; line-height: 1.8;">
+            <li><strong>8 eventos presenciais de astroturismo</strong> – todos gratuitos e abertos ao público</li>
+            <li><strong>4 localidades diferentes:</strong> PN Itatiaia (parte alta), PEP Mauá, Parque das Águas (Resende) e região do Pico das Agulhas Negras</li>
+            <li><strong>Acessibilidade garantida:</strong> Intérprete de Libras, áudio descrição, cadeira off-road e sinalização tátil</li>
+            <li><strong>Baixo impacto ambiental:</strong> sem fogueiras, sem luz branca, sem geração de lixo, louça reutilizável</li>
+            <li><strong>Público estimado:</strong> Mais de 100 participantes ao longo dos 8 eventos</li>
+        </ul>
+    </div>
+
+    <p style="margin-top: 12px;">Além dos eventos em Unidades de Conservação de altitude, realizei <strong>ações gratuitas de astroturismo urbano no Parque das Águas, em Resende</strong> (2024), abertas ao público geral, democratizando o acesso à ciência astronômica.</p>
+    <p style="margin-top: 12px;"><strong>Todos os 8 eventos do projeto "Céu da Mantiqueira" serão 100% gratuitos</strong>, garantindo que pessoas de todas as condições socioeconômicas tenham acesso à observação do céu noturno, à astrofotografia e ao conhecimento científico. Acreditamos que a ciência e a cultura devem ser acessíveis a todos, sem barreiras financeiras.</p>
+    <p style="margin-top: 12px;"><strong>Todos os meus eventos seguem protocolos de acessibilidade (adaptação para pessoas com mobilidade reduzida, materiais em áudio descrição, intérprete de Libras) e baixo impacto ambiental: sem fogueiras, sem lixo e sem luz branca.</strong></p>
+
+    <h2>3. FORMAÇÃO TÉCNICA E CIENTÍFICA</h2>
+    <table class="tabela-certificados">
+        <thead>
+            <tr><th>Certificação</th><th>Instituição</th><th>Carga horária</th><th>Período</th><th>Tópicos principais</th>
+        </thead>
+        <tbody>
+            <tr><td>Curso Técnico de Guia de Turismo (CADASTUR)</td><td>CADASTUR / Detran-RJ</td><td>-</td><td>Registro 04/01/2024</td><td>Guia Regional - RJ | Excursão Nacional - Brasil / América do Sul</td>
+            <tr><td>Curso de Astrofísica Geral (Georges Lemaître)</td><td>UFSC – PROEX</td><td>50h</td><td>04/2018 a 04/2019</td><td>Instrumentos astrofísicos, exoplanetas, Via Láctea, cosmologia, astrobiologia</td>
+            <tr><td>Curso de Astronomia e Astronáutica (Galileu Galilei)</td><td>UFSC – PROEX</td><td>20h</td><td>09/2019 a 08/2020</td><td>Observação do céu, Sistema Solar, estrelas, galáxias, foguetes, programa espacial brasileiro</td>
+            <tr><td>Palestra: Ciência nas trilhas</td><td>IFRJ – Campus Resende</td><td>1h</td><td>23/03/2023</td><td>Conservação da natureza, turismo de aventura, educação ambiental</td>
+            <tr><td>Rio Innovation Week – 3ª edição</td><td>Rio Innovation Week / IFRJ</td><td>Evento</td><td>03 a 06/10/2023</td><td>Turismo 4.0, inovação, realidade aumentada, tecnologia</td>
+        </tbody>
+    </table>
+
+    <h2>4. REGISTRO FOTOGRÁFICO DAS AÇÕES REALIZADAS</h2>
+    <p style="font-size: 12px; margin-bottom: 10px;"><strong>📸 Imagens em ordem cronológica (da mais antiga à mais recente) - Total de 10 imagens</strong></p>
+
+    <!-- Imagem 1 - Rio Innovation Week 2023 -->
+    <div class="card-imagem">
+        <img src="WhatsApp Image 2026-04-05 at 13.59.50 (1).jpeg" alt="Rio Innovation Week 2023" onerror="this.src='https://placehold.co/800x400?text=FOTO+1'">
+        <div class="legenda"><strong>Imagem 1</strong><br><strong>Data:</strong> 03/10/2023 | <strong>Local:</strong> ThiagoBarbosa - Rio Innovation Week 2023 – Rio de Janeiro/RJ<br>Participação com ingresso institucional pelo IFRJ.</div>
+    </div>
+
+    <!-- Imagem 2 - Certificado Rio Innovation Week -->
+    <div class="card-imagem">
+        <img src="Certificado RioWek Inovention_page-0001.jpg" alt="Certificado Rio Innovation Week 2023" onerror="this.src='https://placehold.co/800x400?text=Certificado+Rio+Innovation+Week'">
+        <div class="legenda"><strong>Imagem 2</strong><br><strong>Data:</strong> 03 a 06/10/2023 | <strong>Local:</strong> Pier Mauá, Rio de Janeiro/RJ<br>Certificado oficial de participação na 3ª edição do Rio Innovation Week.</div>
+    </div>
+
+    <!-- Imagem 3 - Crachá CADASTUR -->
+    <div class="card-imagem">
+        <img src="CRACHA_VIRTUAL_page-0001.jpg" alt="Crachá Virtual CADASTUR - Guia de Turismo" onerror="this.src='https://placehold.co/800x400?text=Crach%C3%A1+CADASTUR'">
+        <div class="legenda"><strong>Imagem 3</strong><br><strong>Data:</strong> 04/01/2024 | <strong>Local:</strong> CADASTUR / Detran-RJ<br>Crachá virtual de Guia de Turismo registrado no CADASTUR. Categorias: Guia Regional - RJ e Excursão Nacional - Brasil / América do Sul.</div>
+    </div>
+
+    <!-- Imagem 4 - Parque das Águas com link Instagram -->
+    <div class="card-imagem">
+        <img src="WhatsApp Image 2026-04-05 at 13.59.50.jpeg" alt="Evento Parque das Águas" onerror="this.src='https://placehold.co/800x400?text=FOTO+4'">
+        <div class="legenda"><strong>Imagem 4</strong><br><strong>Data:</strong> 28/11/2024 | <strong>Local:</strong> Parque das Águas, Resende – RJ<br>Thiago Barbosa no evento aberto e gratuito de astroturismo urbano em parceria com o poder público municipal.<br><a href="https://instagram.com/astroturismo.agulhasnegras" target="_blank" class="instagram-link">📷 Ver mais no Instagram @astroturismo.agulhasnegras</a></div>
+    </div>
+
+    <!-- Imagem 5 - Parque das Águas 2 com link Instagram -->
+    <div class="card-imagem">
+        <img src="WhatsApp Image 2026-04-05 at 13.59.51.jpeg" alt="Evento Parque das Águas 2" onerror="this.src='https://placehold.co/800x400?text=FOTO+5'">
+        <div class="legenda"><strong>Imagem 5</strong><br><strong>Data:</strong> 28/11/2024 | <strong>Local:</strong> Parque das Águas, Resende – RJ<br>Evento aberto e gratuito de astroturismo urbano. Público de diversas idades interagindo com os equipamentos.<br><a href="https://instagram.com/astroturismo.agulhasnegras" target="_blank" class="instagram-link">📷 Ver mais no Instagram @astroturismo.agulhasnegras</a></div>
+    </div>
+
+    <!-- Imagem 6 - Instagram Astrofotografia com link -->
+    <div class="card-imagem">
+        <img src="WhatsApp Image 2026-04-05 at 13.26.17.jpeg" alt="Instagram - Astroturismo" onerror="this.src='https://placehold.co/800x400?text=FOTO+6'">
+        <div class="legenda"><strong>Imagem 6</strong><br><strong>Data:</strong> 09/12/2024 | <strong>Local:</strong> Pico das Agulhas Negras – PN Itatiaia<br>Postagem do perfil @astroturismo.agulhasnegras durante sessão de astrofotografia noturna.<br><a href="https://instagram.com/astroturismo.agulhasnegras" target="_blank" class="instagram-link">📷 Ver mais no Instagram @astroturismo.agulhasnegras</a></div>
+    </div>
+
+    <!-- Imagem 7 - Instagram com @GEAN com link -->
+    <div class="card-imagem">
+        <img src="WhatsApp Image 2026-04-05 at 13.26.16 (1).jpeg" alt="Instagram - @GEAN e amigos" onerror="this.src='https://placehold.co/800x400?text=FOTO+7'">
+        <div class="legenda"><strong>Imagem 7</strong><br><strong>Data:</strong> 09/12/2024 | <strong>Local:</strong> Pico das Agulhas Negras – PN Itatiaia<br>Postagem com interação do público (@GEAN e amigos). Registro de engajamento e atividade presencial.<br><a href="https://instagram.com/astroturismo.agulhasnegras" target="_blank" class="instagram-link">📷 Ver mais no Instagram @astroturismo.agulhasnegras</a></div>
+    </div>
+
+    <!-- Imagem 8 - Observação Solar PEP Mauá com link -->
+    <div class="card-imagem">
+        <img src="foto8-observacao-solar.jpg" alt="Observação Solar - PEP Mauá" onerror="this.src='https://placehold.co/800x400?text=FOTO+8'">
+        <div class="legenda"><strong>Imagem 8</strong><br><strong>Data:</strong> 19/07/2025 | <strong>Local:</strong> PEP Mauá, Resende/RJ<br>Instrução do uso do telescópio com filtros adequados para observação de manchas solares.<br><a href="https://instagram.com/astroturismo.agulhasnegras" target="_blank" class="instagram-link">📷 Ver mais no Instagram @astroturismo.agulhasnegras</a></div>
+    </div>
+
+    <!-- Imagem 9 - Grupo com telescópio com link -->
+    <div class="card-imagem">
+        <img src="foto9-grupo-telescopio.JPG" alt="Grupo com telescópio - PEP Mauá" onerror="this.src='https://placehold.co/800x400?text=FOTO+9'">
+        <div class="legenda"><strong>Imagem 9</strong><br><strong>Data:</strong> 19/07/2025 | <strong>Local:</strong> PEP Mauá, Resende/RJ<br>Grupo de participantes em atividade para observação de manchas solares.<br><a href="https://instagram.com/astroturismo.agulhasnegras" target="_blank" class="instagram-link">📷 Ver mais no Instagram @astroturismo.agulhasnegras</a></div>
+    </div>
+
+    <!-- Imagem 10 - Equipamentos com link -->
+    <div class="card-imagem">
+        <img src="WhatsApp Image 2026-04-05 at 13.26.16.jpeg" alt="Equipamentos" onerror="this.src='https://placehold.co/800x400?text=FOTO+10'">
+        <div class="legenda"><strong>Imagem 10</strong><br><strong>Data:</strong> 19/07/2025 | <strong>Local:</strong> Visconde de Mauá, Resende/RJ<br>Instrumentação: Telescópio para observação solar e noturna.<br><a href="https://instagram.com/astroturismo.agulhasnegras" target="_blank" class="instagram-link">📷 Ver mais no Instagram @astroturismo.agulhasnegras</a></div>
+    </div>
+
+    <h2>5. LISTAGEM DE EVENTOS E FORMAÇÕES</h2>
+    <table class="tabela-eventos">
+        <thead>
+            <tr><th>Data</th><th>Local / Evento</th><th>Tipo de atividade</th><th>Natureza</th>
+        </thead>
+        <tbody>
+            <tr><td>04/2018 a 04/2019</td><td>UFSC – Astrofísica Geral</td><td>Curso (50h)</td><td>Formação técnica</td>
+            <tr><td>09/2019 a 08/2020</td><td>UFSC – Astronomia e Astronáutica</td><td>Curso (20h)</td><td>Formação técnica</td>
+            <tr><td>23/03/2023</td><td>IFRJ – Ciência nas trilhas</td><td>Palestra (1h)</td><td>Formação complementar</td>
+            <tr><td>03 a 06/10/2023</td><td>Rio Innovation Week – RJ</td><td>Participação (certificado)</td><td>Formação profissional</td>
+            <tr><td>04/01/2024</td><td>CADASTUR – Registro de Guia de Turismo</td><td>Registro profissional</td><td>Formação técnica</td>
+            <tr><td>28/11/2024</td><td>Parque das Águas, Resende</td><td>Astroturismo urbano</td><td><strong>Gratuito / Público aberto</strong></td>
+            <tr><td>09/12/2024</td><td>PN Itatiaia (parte alta)</td><td>Observação e conservação da Natureza</td><td><strong>Gratuito / Público aberto</strong></td>
+            <tr><td>09/12/2024</td><td>Pico das Agulhas Negras</td><td>Sessão de astrofotografia</td><td><strong>Gratuito / Público aberto</strong></td>
+            <tr><td>19/07/2025</td><td>PEP Mauá</td><td>Observação de Manchas Solares</td><td><strong>Gratuito / Público aberto</strong></td>
+        </tbody>
+    </table>
+
+    <h2>6. EQUIPAMENTO UTILIZADO: CELESTRON NEXSTAR SLT 130</h2>
+    
+    <div class="destaque-equipamento">
+        🔭 Telescópio utilizado nas sessões de astrofotografia e observação gratuita
+    </div>
+
+    <table class="tabela-telescopio">
+        <tr><th colspan="2">ESPECIFICAÇÕES TÉCNICAS DO TELESCÓPIO</th>
+        <tr><td>Modelo</td><td>Celestron NexStar SLT 130</td>
+        <tr><td>Tipo óptico</td><td>Refletor Newtoniano</td>
+        <tr><td>Abertura</td><td>130 mm — alta captação de luz, ideal para céu profundo</td>
+        <tr><td>Distância focal</td><td>650 mm (f/5) — equilíbrio entre campo e ampliação</td>
+        <tr><td>Ampliação útil máxima</td><td>306x</td>
+        <tr><td>Montagem</td><td>Alt-Azimutal motorizada (movimentos suaves nos eixos horizontal e vertical)</td>
+        <tr><td>Banco de dados</td><td>Mais de 4.000 objetos (planetas, nebulosas, galáxias, aglomerados)</td>
+        <tr><td>Tecnologia de alinhamento</td><td>SkyAlign — alinhamento com apenas 3 objetos brilhantes no céu</td>
+        <tr><td>Controle</td><td>Manual computadorizado com display LCD e modo "Tour" (sugere automaticamente os melhores astros da noite)</td>
+        <tr><td>Rastreamento</td><td>Automático — mantém o objeto centralizado mesmo em altas ampliações</td>
+        <tr><td>Oculares utilizadas</td><td>25 mm (26x) e 9 mm (72x)</td>
+        <tr><td>Localizador</td><td>StarPointer (ponto vermelho)</td>
+        <tr><td>Registro fotográfico</td><td>Smartphone acoplado à ocular (método afocal)</td>
+        <tr><td>Alimentação</td><td>8 pilhas AA ou fonte 12V</td>
+        <tr><td>Peso aproximado</td><td>8 kg (com tripé)</td>
+    </table>
+
+    <p style="font-size: 12px; margin: 10px 0;"><strong>✅ Diferencial:</strong> Telescópio que une qualidade óptica profissional com operação computadorizada simples, permitindo que pessoas sem experiência prévia participem das sessões de astroturismo e realizem registros astronômicos com o próprio celular.</p>
+
+    <h2>7. REGISTROS ASTRONÔMICOS COM NEXSTAR SLT 130 + SMARTPHONE</h2>
+    <p style="font-size: 12px; margin-bottom: 10px;"><strong>📸 Imagens obtidas durante sessões gratuitas — método afocal (smartphone acoplado à ocular)</strong></p>
+
+    <!-- Imagem Saturno com link Instagram -->
+    <div class="card-imagem">
+        <img src="WhatsApp Image 2026-04-07 at 07.52.26 (1).jpeg" alt="Saturno registrado com NexStar SLT 130" onerror="this.src='https://placehold.co/800x400?text=Saturno'">
+        <div class="legenda-astros">
+            <strong>🪐 Saturno</strong><br>
+            📅 09 de dezembro de 2024 | 📍 Pico das Agulhas Negras – Parque Nacional do Itatiaia<br>
+            🔭 Telescópio Celestron NexStar SLT 130 (130mm f/5) | Ocular 9mm | Método afocal com smartphone<br>
+            🌌 Sessão gratuita de astroturismo — rastreamento automático mantendo o planeta centralizado mesmo em alta ampliação.<br>
+            <a href="https://instagram.com/astroturismo.agulhasnegras" target="_blank" class="instagram-link">📷 Ver mais astrofotografias no Instagram @astroturismo.agulhasnegras</a>
+        </div>
+    </div>
+
+    <!-- Imagem Júpiter e luas com link Instagram -->
+    <div class="card-imagem">
+        <img src="WhatsApp Image 2026-04-07 at 07.52.26.jpeg" alt="Júpiter e luas com NexStar SLT 130" onerror="this.src='https://placehold.co/800x400?text=J%C3%BApiter'">
+        <div class="legenda-astros">
+            <strong>🪐 Júpiter e suas luas</strong><br>
+            📅 09 de dezembro de 2024 | 📍 Pico das Agulhas Negras – Parque Nacional do Itatiaia<br>
+            🔭 Telescópio Celestron NexStar SLT 130 (130mm f/5) | Ocular 9mm | Método afocal com smartphone<br>
+            🌌 Registro das luas galileanas (Io, Europa, Ganimedes e Calisto) orbitando o gigante gasoso.<br>
+            <a href="https://instagram.com/astroturismo.agulhasnegras" target="_blank" class="instagram-link">📷 Ver mais astrofotografias no Instagram @astroturismo.agulhasnegras</a>
+        </div>
+    </div>
+
+    <h2>8. DOCUMENTOS COMPROBATÓRIOS (ANEXOS)</h2>
+    <div class="anexos">
+        <p><strong>📄 Certificado UFSC – Astrofísica Geral (50h)</strong> – arquivo: <code>79399b88312bbea7b193e1a95de7ec84bb0fa3e5.pdf</code></p>
+        <p><strong>📄 Certificado UFSC – Astronomia e Astronáutica (20h)</strong> – arquivo: <code>23e397efdeb45c5edf344bfba33109ff49a28d8b.pdf</code></p>
+        <p><strong>📄 Certificado IFRJ – Ciência nas trilhas</strong> – arquivo: <code>Certificado THIAGO L BARBOSA.pdf</code></p>
+        <p><strong>📄 Certificado Rio Innovation Week 2023</strong> – arquivo: <code>Certificado RioWek Inovention_page-0001.jpg</code></p>
+        <p><strong>📄 Crachá Virtual CADASTUR – Guia de Turismo</strong> – arquivo: <code>CRACHA_VIRTUAL_page-0001.jpg</code></p>
+    </div>
+
+    <h2>9. LINKS DE TRABALHOS ANTERIORES</h2>
+    <p>📸 <strong>Instagram profissional:</strong> <a href="https://instagram.com/astroturismo.agulhasnegras" target="_blank" style="color: #1a4d8c; text-decoration: none;">@astroturismo.agulhasnegras</a> – registros de eventos noturnos, astrofotografias e depoimentos de participantes.</p>
+    <p>🔭 <strong>Formação UFSC:</strong> Astronomia e Astrofísica – base científica para condução de eventos de observação celeste.</p>
+    <p>🆔 <strong>CADASTUR:</strong> Guia Regional - RJ e Excursão Nacional - Brasil/América do Sul</p>
+    <p>📄 <strong>Portfólio completo online:</strong> <a href="#" class="portfolio-link">📂 Clique aqui para acessar o portfólio completo do proponente</a> (documento atual em formato HTML/CSS, compatível com edital SECEC/RJ)</p>
+
+    <h2>10. DECLARAÇÃO DE VERACIDADE</h2>
+    <div class="declaracao">
+        <p>Declaro, sob as penas da Lei Federal nº 14.399/2022 e do Edital Fluxos Fluminenses 2026 nº 09/2026, que as informações, imagens e documentos apresentados neste portfólio são verdadeiros e correspondem fielmente à minha atuação profissional e formação técnica, incluindo os certificados da UFSC, IFRJ, CADASTUR e participação no Rio Innovation Week 2023.</p>
+        <p style="margin-top: 10px;">Estou ciente de que a apresentação de informações falsas implicará a desclassificação imediata da proposta e as sanções administrativas previstas no item 18 do edital.</p>
+    </div>
+
+    <div class="assinatura">
+        Resende/RJ, ___ de abril de 2026.<br><br>
+        _________________________________<br>
+        <strong>Thiago Leonice Barbosa</strong><br>
+        MEI – Técnico em Turismo<br>
+        CADASTUR: Guia Regional - RJ | Excursão Nacional<br>
+        Formação: Astronomia e Astrofísica pela UFSC
+    </div>
+
+    <footer>
+        Portfólio elaborado em conformidade com o ANEXO 06 do Edital Fluxos Fluminenses 2026 – SECEC/RJ<br>
+        Formação: CADASTUR (Guia de Turismo) | UFSC (20h + 50h) | IFRJ | Rio Innovation Week 2023 | 10 imagens em ordem cronológica<br>
+        🎟️ <strong>TODOS OS 8 EVENTOS SERÃO 100% GRATUITOS</strong> | 🌿 Ações com acessibilidade e baixo impacto ambiental | 🌌 Mais de 100 participantes estimados
+    </footer>
+</div>
+</body>
+</html>
